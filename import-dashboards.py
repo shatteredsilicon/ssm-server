@@ -345,17 +345,11 @@ def copy_app():
         subprocess.run(["cp", "-r", source_dir, dest_dir])
 
 
-def get_folders(api_key):
-    r = requests.get("%s/api/folders" % (HOST,), headers=grafana_headers(api_key))
-    for x in json.loads(r.content):
-        SET_OF_TAGS[x["title"]] = x["id"]
-
-
 def add_folders(api_key):
     for folder in list(SET_OF_TAGS.keys()):
         print(" * Creating folder %r" % (folder,))
 
-        data = json.dumps({"title": folder})
+        data = json.dumps({"title": folder, "uid": folder.lower()})
         r = requests.post(
             "%s/api/folders" % (HOST), data=data, headers=grafana_headers(api_key)
         )
@@ -466,7 +460,6 @@ def main():
 
     add_datasources(api_key)
     add_folders(api_key)
-    get_folders(api_key)
     import_app(api_key)
 
     stop_grafana()

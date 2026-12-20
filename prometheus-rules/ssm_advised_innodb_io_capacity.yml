@@ -9,7 +9,7 @@ groups:
             and on() ( 
               scalar(mysql_global_variables_innodb_io_capacity{}) == ( 
                 floor( 
-                  avg_over_time( 
+                  max_over_time(
                     ( 
                       ( 
                         ( 
@@ -42,7 +42,7 @@ groups:
           ) 
           or on() ( 
             floor( 
-              avg_over_time( 
+              max_over_time(
                 ( 
                   ( 
                     ( 
